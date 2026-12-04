@@ -1,5 +1,14 @@
 # Release Notes
 
+## v2.7.2 - December CS2 protocol sync
+
+- Synced protobufs through GameTracking-CS2 commit `1f0929becf45ae98da160cdc3e62e84745fdeebc`
+  (November 17, 2026). Only `base_gcmessages.proto` changed: it adds `CMsgVolatileContainerPricesheet`
+  (volatile container price sheet entries); the generated module was regenerated.
+- Updated Vitest, Prettier, ESLint, and eslint-config-prettier to their latest patch/minor releases.
+
+Compatibility: no public API changes and no Game Coordinator message ID changes. Live Steam/GC behavior remains unverified.
+
 ## v2.7.1 - November CS2 protocol sync
 
 - Synced protobufs through GameTracking-CS2 commit `82e2b9d62cc97f1358c68a220a4a392c9e41c509`

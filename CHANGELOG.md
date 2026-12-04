@@ -1,5 +1,18 @@
 # Changelog
 
+## v2.7.2 - December CS2 protocol sync
+
+### Changed
+
+- Synced protobufs through GameTracking-CS2 commit `1f0929becf45ae98da160cdc3e62e84745fdeebc` (November 17, 2026): 1 changed file, 43 unchanged. Upstream's current `master` (December 3, CS2 1.42.0.1) has no further protobuf changes.
+  - `base_gcmessages.proto`: added `CMsgVolatileContainerPricesheet` (with nested `Entry`: `key`, `cost`, `trend`, `low`, `high`), which appears to describe the contents of the opaque `price_sheet` bytes in `CMsgStoreGetUserDataResponse`
+- Regenerated the `base_gcmessages` module. The wire schema and response types are unchanged.
+- Updated Vitest to `^5.1.2`, Prettier to `^3.10.2`, ESLint to `^10.16.0`, and eslint-config-prettier to `^10.1.9`; refreshed the Bun lockfile
+
+### Compatibility
+
+- No public API changes; no Game Coordinator message IDs changed. The library does not send or read the new message.
+
 ## v2.7.1 - November CS2 protocol sync
 
 ### Changed

@@ -1,6 +1,6 @@
 {
 	"name": "node-cs2",
-	"version": "2.7.1",
+	"version": "2.7.2",
 	"description": "Modern CS2/CS:GO Game Coordinator integration with latest GameTracking-CS2 protobuf definitions. Includes support for highlight_reel, wrapped_sticker, variations, Promise-based API, crate opening, sticker/patch/keychain operations, and all modern CS2 fields.",
 	"keywords": [
 		"cs2",
@@ -44,13 +44,13 @@
 	"devDependencies": {
 		"@types/node": "^24.19.2",
 		"@types/steam-user": "^5.1.1",
-		"eslint": "^10.14.0",
-		"eslint-config-prettier": "^10.1.8",
-		"prettier": "^3.10.0",
+		"eslint": "^10.16.0",
+		"eslint-config-prettier": "^10.1.9",
+		"prettier": "^3.10.2",
 		"protobufjs-cli": "^2.7.1",
 		"steam-user": "^5.3.0",
 		"typescript": "^7.0.2",
-		"vitest": "^5.1.0"
+		"vitest": "^5.1.2"
 	},
 	"scripts": {
 		"download-protos": "node scripts/download-protos.js",

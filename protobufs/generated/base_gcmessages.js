@@ -12075,6 +12075,712 @@
         return CMsgStoreGetUserDataResponse;
     })();
     
+    $root.CMsgVolatileContainerPricesheet = (function() {
+    
+        /**
+         * Properties of a CMsgVolatileContainerPricesheet.
+         * @typedef {Object} CMsgVolatileContainerPricesheet.$Properties
+         * @property {number|null} [version] CMsgVolatileContainerPricesheet version
+         * @property {Array.<CMsgVolatileContainerPricesheet.Entry.$Properties>|null} [entries] CMsgVolatileContainerPricesheet entries
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+    
+        /**
+         * Properties of a CMsgVolatileContainerPricesheet.
+         * @exports ICMsgVolatileContainerPricesheet
+         * @interface ICMsgVolatileContainerPricesheet
+         * @augments CMsgVolatileContainerPricesheet.$Properties
+         * @deprecated Use CMsgVolatileContainerPricesheet.$Properties instead.
+         */
+    
+        /**
+         * Shape of a CMsgVolatileContainerPricesheet.
+         * @typedef {CMsgVolatileContainerPricesheet.$Properties} CMsgVolatileContainerPricesheet.$Shape
+         */
+    
+        /**
+         * Constructs a new CMsgVolatileContainerPricesheet.
+         * @exports CMsgVolatileContainerPricesheet
+         * @classdesc Represents a CMsgVolatileContainerPricesheet.
+         * @constructor
+         * @param {CMsgVolatileContainerPricesheet.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var CMsgVolatileContainerPricesheet = function (properties) {
+            this.entries = [];
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+    
+        /**
+         * CMsgVolatileContainerPricesheet version.
+         * @member {number} version
+         * @memberof CMsgVolatileContainerPricesheet
+         * @instance
+         */
+        CMsgVolatileContainerPricesheet.prototype.version = 0;
+    
+        /**
+         * CMsgVolatileContainerPricesheet entries.
+         * @member {Array.<CMsgVolatileContainerPricesheet.Entry.$Properties>} entries
+         * @memberof CMsgVolatileContainerPricesheet
+         * @instance
+         */
+        CMsgVolatileContainerPricesheet.prototype.entries = $util.emptyArray;
+    
+        /**
+         * Creates a new CMsgVolatileContainerPricesheet instance using the specified properties.
+         * @function create
+         * @memberof CMsgVolatileContainerPricesheet
+         * @static
+         * @param {CMsgVolatileContainerPricesheet.$Properties=} [properties] Properties to set
+         * @returns {CMsgVolatileContainerPricesheet} CMsgVolatileContainerPricesheet instance
+         * @type {{
+         *   (properties: CMsgVolatileContainerPricesheet.$Shape): CMsgVolatileContainerPricesheet & CMsgVolatileContainerPricesheet.$Shape;
+         *   (properties?: CMsgVolatileContainerPricesheet.$Properties): CMsgVolatileContainerPricesheet;
+         * }}
+         */
+        CMsgVolatileContainerPricesheet.create = function(properties) {
+            return new CMsgVolatileContainerPricesheet(properties);
+        };
+    
+        /**
+         * Encodes the specified CMsgVolatileContainerPricesheet message. Does not implicitly {@link CMsgVolatileContainerPricesheet.verify|verify} messages.
+         * @function encode
+         * @memberof CMsgVolatileContainerPricesheet
+         * @static
+         * @param {CMsgVolatileContainerPricesheet.$Properties} message CMsgVolatileContainerPricesheet message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CMsgVolatileContainerPricesheet.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.version != null && $Object.hasOwnProperty.call(message, "version"))
+                writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.version);
+            if (message.entries != null && message.entries.length)
+                for (var i = 0; i < message.entries.length; ++i)
+                    $root.CMsgVolatileContainerPricesheet.Entry.encode(message.entries[i], writer.uint32(/* id 2, wireType 2 =*/18).fork(), _depth + 1).ldelim();
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+    
+        /**
+         * Encodes the specified CMsgVolatileContainerPricesheet message, length delimited. Does not implicitly {@link CMsgVolatileContainerPricesheet.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof CMsgVolatileContainerPricesheet
+         * @static
+         * @param {CMsgVolatileContainerPricesheet.$Properties} message CMsgVolatileContainerPricesheet message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CMsgVolatileContainerPricesheet.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+    
+        /**
+         * Decodes a CMsgVolatileContainerPricesheet message from the specified reader or buffer.
+         * @function decode
+         * @memberof CMsgVolatileContainerPricesheet
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {CMsgVolatileContainerPricesheet & CMsgVolatileContainerPricesheet.$Shape} CMsgVolatileContainerPricesheet
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CMsgVolatileContainerPricesheet.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.CMsgVolatileContainerPricesheet();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 0)
+                            break;
+                        message.version = reader.uint32();
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        if (!(message.entries && message.entries.length))
+                            message.entries = [];
+                        message.entries.push($root.CMsgVolatileContainerPricesheet.Entry.decode(reader, reader.size(), $undefined, _depth + 1));
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+    
+        /**
+         * Decodes a CMsgVolatileContainerPricesheet message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof CMsgVolatileContainerPricesheet
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {CMsgVolatileContainerPricesheet & CMsgVolatileContainerPricesheet.$Shape} CMsgVolatileContainerPricesheet
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CMsgVolatileContainerPricesheet.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+    
+        /**
+         * Verifies a CMsgVolatileContainerPricesheet message.
+         * @function verify
+         * @memberof CMsgVolatileContainerPricesheet
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CMsgVolatileContainerPricesheet.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            if (message.version != null && $Object.hasOwnProperty.call(message, "version"))
+                if (!$util.isInteger(message.version))
+                    return "version: integer expected";
+            if (message.entries != null && $Object.hasOwnProperty.call(message, "entries")) {
+                if (!$Array.isArray(message.entries))
+                    return "entries: array expected";
+                for (var i = 0; i < message.entries.length; ++i) {
+                    var error = $root.CMsgVolatileContainerPricesheet.Entry.verify(message.entries[i], _depth + 1);
+                    if (error)
+                        return "entries." + error;
+                }
+            }
+            return null;
+        };
+    
+        /**
+         * Creates a CMsgVolatileContainerPricesheet message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof CMsgVolatileContainerPricesheet
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {CMsgVolatileContainerPricesheet} CMsgVolatileContainerPricesheet
+         */
+        CMsgVolatileContainerPricesheet.fromObject = function (object, _depth) {
+            if (object instanceof $root.CMsgVolatileContainerPricesheet)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".CMsgVolatileContainerPricesheet: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.CMsgVolatileContainerPricesheet();
+            if (object.version != null)
+                message.version = object.version >>> 0;
+            if (object.entries) {
+                if (!$Array.isArray(object.entries))
+                    throw $TypeError(".CMsgVolatileContainerPricesheet.entries: array expected");
+                message.entries = $Array(object.entries.length);
+                for (var i = 0; i < object.entries.length; ++i) {
+                    if (!$util.isObject(object.entries[i]))
+                        throw $TypeError(".CMsgVolatileContainerPricesheet.entries: object expected");
+                    message.entries[i] = $root.CMsgVolatileContainerPricesheet.Entry.fromObject(object.entries[i], _depth + 1);
+                }
+            }
+            return message;
+        };
+    
+        /**
+         * Creates a plain object from a CMsgVolatileContainerPricesheet message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof CMsgVolatileContainerPricesheet
+         * @static
+         * @param {CMsgVolatileContainerPricesheet} message CMsgVolatileContainerPricesheet
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CMsgVolatileContainerPricesheet.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.entries = [];
+            if (options.defaults)
+                object.version = 0;
+            if (message.version != null && $Object.hasOwnProperty.call(message, "version"))
+                object.version = message.version;
+            if (message.entries && message.entries.length) {
+                object.entries = $Array(message.entries.length);
+                for (var j = 0; j < message.entries.length; ++j)
+                    object.entries[j] = $root.CMsgVolatileContainerPricesheet.Entry.toObject(message.entries[j], options, _depth + 1);
+            }
+            return object;
+        };
+    
+        /**
+         * Converts this CMsgVolatileContainerPricesheet to JSON.
+         * @function toJSON
+         * @memberof CMsgVolatileContainerPricesheet
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CMsgVolatileContainerPricesheet.prototype.toJSON = function() {
+            return CMsgVolatileContainerPricesheet.toObject(this, $protobuf.util.toJSONOptions);
+        };
+    
+        /**
+         * Gets the type url for CMsgVolatileContainerPricesheet
+         * @function getTypeUrl
+         * @memberof CMsgVolatileContainerPricesheet
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        CMsgVolatileContainerPricesheet.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/CMsgVolatileContainerPricesheet";
+        };
+    
+        CMsgVolatileContainerPricesheet.Entry = (function() {
+    
+            /**
+             * Properties of an Entry.
+             * @typedef {Object} CMsgVolatileContainerPricesheet.Entry.$Properties
+             * @property {number|Long|null} [key] Entry key
+             * @property {number|null} [cost] Entry cost
+             * @property {number|null} [trend] Entry trend
+             * @property {number|null} [low] Entry low
+             * @property {number|null} [high] Entry high
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+    
+            /**
+             * Properties of an Entry.
+             * @memberof CMsgVolatileContainerPricesheet
+             * @interface IEntry
+             * @augments CMsgVolatileContainerPricesheet.Entry.$Properties
+             * @deprecated Use CMsgVolatileContainerPricesheet.Entry.$Properties instead.
+             */
+    
+            /**
+             * Shape of an Entry.
+             * @typedef {CMsgVolatileContainerPricesheet.Entry.$Properties} CMsgVolatileContainerPricesheet.Entry.$Shape
+             */
+    
+            /**
+             * Constructs a new Entry.
+             * @memberof CMsgVolatileContainerPricesheet
+             * @classdesc Represents an Entry.
+             * @constructor
+             * @param {CMsgVolatileContainerPricesheet.Entry.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            var Entry = function (properties) {
+                if (properties)
+                    for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+    
+            /**
+             * Entry key.
+             * @member {number|Long} key
+             * @memberof CMsgVolatileContainerPricesheet.Entry
+             * @instance
+             */
+            Entry.prototype.key = $util.Long ? $util.Long.fromBits(0,0,true) : 0;
+    
+            /**
+             * Entry cost.
+             * @member {number} cost
+             * @memberof CMsgVolatileContainerPricesheet.Entry
+             * @instance
+             */
+            Entry.prototype.cost = 0;
+    
+            /**
+             * Entry trend.
+             * @member {number} trend
+             * @memberof CMsgVolatileContainerPricesheet.Entry
+             * @instance
+             */
+            Entry.prototype.trend = 0;
+    
+            /**
+             * Entry low.
+             * @member {number} low
+             * @memberof CMsgVolatileContainerPricesheet.Entry
+             * @instance
+             */
+            Entry.prototype.low = 0;
+    
+            /**
+             * Entry high.
+             * @member {number} high
+             * @memberof CMsgVolatileContainerPricesheet.Entry
+             * @instance
+             */
+            Entry.prototype.high = 0;
+    
+            /**
+             * Creates a new Entry instance using the specified properties.
+             * @function create
+             * @memberof CMsgVolatileContainerPricesheet.Entry
+             * @static
+             * @param {CMsgVolatileContainerPricesheet.Entry.$Properties=} [properties] Properties to set
+             * @returns {CMsgVolatileContainerPricesheet.Entry} Entry instance
+             * @type {{
+             *   (properties: CMsgVolatileContainerPricesheet.Entry.$Shape): CMsgVolatileContainerPricesheet.Entry & CMsgVolatileContainerPricesheet.Entry.$Shape;
+             *   (properties?: CMsgVolatileContainerPricesheet.Entry.$Properties): CMsgVolatileContainerPricesheet.Entry;
+             * }}
+             */
+            Entry.create = function(properties) {
+                return new Entry(properties);
+            };
+    
+            /**
+             * Encodes the specified Entry message. Does not implicitly {@link CMsgVolatileContainerPricesheet.Entry.verify|verify} messages.
+             * @function encode
+             * @memberof CMsgVolatileContainerPricesheet.Entry
+             * @static
+             * @param {CMsgVolatileContainerPricesheet.Entry.$Properties} message Entry message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Entry.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.key != null && $Object.hasOwnProperty.call(message, "key"))
+                    writer.uint32(/* id 1, wireType 1 =*/9).fixed64(message.key);
+                if (message.cost != null && $Object.hasOwnProperty.call(message, "cost"))
+                    writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.cost);
+                if (message.trend != null && $Object.hasOwnProperty.call(message, "trend"))
+                    writer.uint32(/* id 3, wireType 0 =*/24).sint32(message.trend);
+                if (message.low != null && $Object.hasOwnProperty.call(message, "low"))
+                    writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.low);
+                if (message.high != null && $Object.hasOwnProperty.call(message, "high"))
+                    writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.high);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (var i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+    
+            /**
+             * Encodes the specified Entry message, length delimited. Does not implicitly {@link CMsgVolatileContainerPricesheet.Entry.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof CMsgVolatileContainerPricesheet.Entry
+             * @static
+             * @param {CMsgVolatileContainerPricesheet.Entry.$Properties} message Entry message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Entry.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+    
+            /**
+             * Decodes an Entry message from the specified reader or buffer.
+             * @function decode
+             * @memberof CMsgVolatileContainerPricesheet.Entry
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {CMsgVolatileContainerPricesheet.Entry & CMsgVolatileContainerPricesheet.Entry.$Shape} Entry
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Entry.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var end, message;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.CMsgVolatileContainerPricesheet.Entry();
+                while (reader.pos < end) {
+                    var start = reader.pos;
+                    var tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    var wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 1)
+                                break;
+                            message.key = reader.fixed64();
+                            continue;
+                        }
+                    case 2: {
+                            if (wireType !== 0)
+                                break;
+                            message.cost = reader.uint32();
+                            continue;
+                        }
+                    case 3: {
+                            if (wireType !== 0)
+                                break;
+                            message.trend = reader.sint32();
+                            continue;
+                        }
+                    case 4: {
+                            if (wireType !== 0)
+                                break;
+                            message.low = reader.uint32();
+                            continue;
+                        }
+                    case 5: {
+                            if (wireType !== 0)
+                                break;
+                            message.high = reader.uint32();
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+    
+            /**
+             * Decodes an Entry message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof CMsgVolatileContainerPricesheet.Entry
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {CMsgVolatileContainerPricesheet.Entry & CMsgVolatileContainerPricesheet.Entry.$Shape} Entry
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Entry.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+    
+            /**
+             * Verifies an Entry message.
+             * @function verify
+             * @memberof CMsgVolatileContainerPricesheet.Entry
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            Entry.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                if (message.key != null && $Object.hasOwnProperty.call(message, "key"))
+                    if (!$util.isInteger(message.key) && !(message.key && $util.isInteger(message.key.low) && $util.isInteger(message.key.high)))
+                        return "key: integer|Long expected";
+                if (message.cost != null && $Object.hasOwnProperty.call(message, "cost"))
+                    if (!$util.isInteger(message.cost))
+                        return "cost: integer expected";
+                if (message.trend != null && $Object.hasOwnProperty.call(message, "trend"))
+                    if (!$util.isInteger(message.trend))
+                        return "trend: integer expected";
+                if (message.low != null && $Object.hasOwnProperty.call(message, "low"))
+                    if (!$util.isInteger(message.low))
+                        return "low: integer expected";
+                if (message.high != null && $Object.hasOwnProperty.call(message, "high"))
+                    if (!$util.isInteger(message.high))
+                        return "high: integer expected";
+                return null;
+            };
+    
+            /**
+             * Creates an Entry message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof CMsgVolatileContainerPricesheet.Entry
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {CMsgVolatileContainerPricesheet.Entry} Entry
+             */
+            Entry.fromObject = function (object, _depth) {
+                if (object instanceof $root.CMsgVolatileContainerPricesheet.Entry)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".CMsgVolatileContainerPricesheet.Entry: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var message = new $root.CMsgVolatileContainerPricesheet.Entry();
+                if (object.key != null)
+                    if ($util.Long)
+                        message.key = $util.Long.fromValue(object.key, true);
+                    else if (typeof object.key === "string")
+                        message.key = $parseInt(object.key, 10);
+                    else if (typeof object.key === "number")
+                        message.key = object.key;
+                    else if (typeof object.key === "object")
+                        message.key = new $util.LongBits(object.key.low >>> 0, object.key.high >>> 0).toNumber(true);
+                if (object.cost != null)
+                    message.cost = object.cost >>> 0;
+                if (object.trend != null)
+                    message.trend = object.trend | 0;
+                if (object.low != null)
+                    message.low = object.low >>> 0;
+                if (object.high != null)
+                    message.high = object.high >>> 0;
+                return message;
+            };
+    
+            /**
+             * Creates a plain object from an Entry message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof CMsgVolatileContainerPricesheet.Entry
+             * @static
+             * @param {CMsgVolatileContainerPricesheet.Entry} message Entry
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            Entry.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var object = {};
+                if (options.defaults) {
+                    if ($util.Long) {
+                        var long = new $util.Long(0, 0, true);
+                        object.key = options.longs === $String ? long.toString() : options.longs === $Number ? long.toNumber() : typeof $BigInt !== "undefined" && options.longs === $BigInt ? long.toBigInt() : long;
+                    } else
+                        object.key = options.longs === $String ? "0" : typeof $BigInt !== "undefined" && options.longs === $BigInt ? $BigInt("0") : 0;
+                    object.cost = 0;
+                    object.trend = 0;
+                    object.low = 0;
+                    object.high = 0;
+                }
+                if (message.key != null && $Object.hasOwnProperty.call(message, "key"))
+                    if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                        object.key = typeof message.key === "number" ? $BigInt(message.key) : $util.Long.fromBits(message.key.low >>> 0, message.key.high >>> 0, true).toBigInt();
+                    else if (typeof message.key === "number")
+                        object.key = options.longs === $String ? $String(message.key) : message.key;
+                    else
+                        object.key = options.longs === $String ? $util.Long.prototype.toString.call(message.key) : options.longs === $Number ? new $util.LongBits(message.key.low >>> 0, message.key.high >>> 0).toNumber(true) : message.key;
+                if (message.cost != null && $Object.hasOwnProperty.call(message, "cost"))
+                    object.cost = message.cost;
+                if (message.trend != null && $Object.hasOwnProperty.call(message, "trend"))
+                    object.trend = message.trend;
+                if (message.low != null && $Object.hasOwnProperty.call(message, "low"))
+                    object.low = message.low;
+                if (message.high != null && $Object.hasOwnProperty.call(message, "high"))
+                    object.high = message.high;
+                return object;
+            };
+    
+            /**
+             * Converts this Entry to JSON.
+             * @function toJSON
+             * @memberof CMsgVolatileContainerPricesheet.Entry
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            Entry.prototype.toJSON = function() {
+                return Entry.toObject(this, $protobuf.util.toJSONOptions);
+            };
+    
+            /**
+             * Gets the type url for Entry
+             * @function getTypeUrl
+             * @memberof CMsgVolatileContainerPricesheet.Entry
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            Entry.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/CMsgVolatileContainerPricesheet.Entry";
+            };
+    
+            return Entry;
+        })();
+    
+        return CMsgVolatileContainerPricesheet;
+    })();
+    
     $root.CMsgUpdateItemSchema = (function() {
     
         /**

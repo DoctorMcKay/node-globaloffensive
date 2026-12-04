@@ -81,6 +81,10 @@ Inspection results now include `customnames` (all names), `pet_food_expiration_d
 
 `cs2.ackPetEvent(petItemId)` sends the new pet-event acknowledgement using a decimal string item ID. This is a fire-and-forget protocol helper, with no defined GC response; live pet behavior has not been verified.
 
+### December 2026 protocol sync
+
+Synced with [GameTracking-CS2 through November 17, 2026](https://github.com/SteamTracking/GameTracking-CS2/commit/1f0929becf45ae98da160cdc3e62e84745fdeebc) (CS2 1.42.0.1 is current at the time of writing). The only protobuf change is a new `CMsgVolatileContainerPricesheet` message in `base_gcmessages.proto`; no public API or Game Coordinator message IDs changed.
+
 ### November 2026 protocol sync
 
 Synced with [GameTracking-CS2 through November 11, 2026](https://github.com/SteamTracking/GameTracking-CS2/commit/82e2b9d62cc97f1358c68a220a4a392c9e41c509). Only engine network and Steam stats messages changed; the Game Coordinator schema and the public API are unchanged.
